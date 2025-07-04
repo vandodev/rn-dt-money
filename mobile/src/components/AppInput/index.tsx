@@ -23,11 +23,13 @@ export const AppInput = <T extends FieldValues>({
   name,
   lable,
   leftIconName,
+  secureTextEntry,
   ...rest
 }: AppInputParams<T>) => {
 
     const [isFocused, setIsFocused] = useState(false)
     const inputRef = useRef<TextInput>(null)
+    const [showText, setShowText] = useState(secureTextEntry)
 
     const checkFocus = () => {
         if (inputRef.current) {
@@ -71,8 +73,22 @@ export const AppInput = <T extends FieldValues>({
                 onFocus={checkFocus}
                 onEndEditing={checkFocus}
                 ref={inputRef}
+                secureTextEntry={showText}
                 {...rest}
               />
+
+               {secureTextEntry && (
+                <TouchableOpacity
+                  onPress={() => setShowText((value) => !value)}
+                >
+                  <MaterialIcons
+                    name={showText ? 'visibility' : 'visibility-off'}
+                    color={colors.gray[600]}
+                    size={24}
+                  />
+                </TouchableOpacity>
+              )}
+              
             </TouchableOpacity>
           </View>
         )
