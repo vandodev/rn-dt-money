@@ -1,5 +1,6 @@
 import { AppInput } from '@/components/AppInput'
 import { useForm } from 'react-hook-form'
+import { AppButton } from '@/components/AppButton'
 
 export interface FormLoginParams {
   email: string
@@ -31,6 +32,10 @@ export const LoginForm = () => {
         leftIconName="mail-outline"
         secureTextEntry
       />
+
+      <AppButton iconName="arrow-forward" mode="outline">
+        Login
+      </AppButton>
       
     </>
   )
