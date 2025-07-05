@@ -1,9 +1,15 @@
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
+import { AuthHeader } from '@/components/AuthHeader'
+import { DismissKeyboardView } from '@/components/DismissKeyboard'
+import { RegisterForm } from './RegisterForm'
 
 export const Register = () => {
   return (
-    <View className="flex-1 items-center justify-center">
-      <Text>Tela de registro</Text>
-    </View>
+   <DismissKeyboardView>
+      <View className="flex-1 w-[82%] self-center">
+        <AuthHeader />
+        <RegisterForm />
+      </View>
+    </DismissKeyboardView>
   )
 }

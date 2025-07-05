@@ -2,6 +2,8 @@ import { Text, View } from 'react-native'
 import { AppInput } from '@/components/AppInput'
 import { useForm } from 'react-hook-form'
 import { AppButton } from '@/components/AppButton'
+import { PublicStackParamsList } from '@/routes/PublicRoutes'
+import { NavigationProp, useNavigation } from '@react-navigation/native'
 
 export interface FormLoginParams {
   email: string
@@ -14,6 +16,8 @@ export const LoginForm = () => {
     handleSubmit,
     formState: { isSubmitting },
   } = useForm<FormLoginParams>()
+
+  const navigation = useNavigation<NavigationProp<PublicStackParamsList>>()
 
   return (
     <>
@@ -41,7 +45,11 @@ export const LoginForm = () => {
           <Text className="mb-6 text-gray-300 text-base">
             Ainda não possui uma conta?
           </Text>
-          <AppButton iconName="arrow-forward" mode="outline">
+          <AppButton
+            onPress={() => navigation.navigate('Register')}
+            iconName="arrow-forward"
+            mode="outline"
+          >
             Cadastrar
           </AppButton>
         </View>
