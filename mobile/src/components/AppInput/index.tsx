@@ -88,7 +88,7 @@ export const AppInput = <T extends FieldValues>({
                   />
                 </TouchableOpacity>
               )}
-              
+
             </TouchableOpacity>
           </View>
         )
