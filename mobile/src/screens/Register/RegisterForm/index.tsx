@@ -1,4 +1,4 @@
-import { Text, View } from 'react-native'
+import { ActivityIndicator, Text, View } from 'react-native'
 import { AppButton } from '@/components/AppButton'
 import { AppInput } from '@/components/AppInput'
 import { PublicStackParamsList } from '@/routes/PublicRoutes'
@@ -7,7 +7,9 @@ import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { schema } from './schema'
 import { useAuthContext } from '@/context/auth.context'
-import { AxiosError } from 'axios'
+import { useErrorHandler } from '@/shared/hooks/useErrorHandler'
+import { AppError } from '@/shared/helpers/AppError'
+import { colors } from '@/shared/colors'
 
 export interface FormRegisterParams {
   email: string
@@ -34,6 +36,7 @@ export const RegisterForm = () => {
   )
 
   const { handleRegister } = useAuthContext()
+  const { handleError } = useErrorHandler()
 
   const navigation = useNavigation<NavigationProp<PublicStackParamsList>>()
   
@@ -41,8 +44,8 @@ export const RegisterForm = () => {
     try {
       await handleRegister(userData)
     } catch (error) {
-      if (error instanceof AxiosError) {
-        console.log(error.response?.data)
+      if (error instanceof AppError) {
+        handleError(error, 'Falha ao cadastrar usuário')
       }
     }
   }
