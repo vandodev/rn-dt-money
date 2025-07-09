@@ -1,4 +1,4 @@
-import { Text, View } from 'react-native'
+import { ActivityIndicator, Text, View } from 'react-native'
 import { AppInput } from '@/components/AppInput'
 import { useForm } from 'react-hook-form'
 import { AppButton } from '@/components/AppButton'
@@ -74,7 +74,7 @@ export const LoginForm = () => {
             iconName="arrow-forward"
             mode="outline"
           >
-            Cadastrar
+            {isSubmitting ? <ActivityIndicator color={colors.white} /> : 'Login'}
           </AppButton>
         </View>
       </View>
