@@ -1,14 +1,17 @@
 import { Text, TouchableOpacity, View } from 'react-native'
 import { useAuthContext } from '@/context/auth.context'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { AppHeader } from '@/components/AppHeader'
 
 export const Home = () => {
   const { handleLogout } = useAuthContext()
   return (
-    <View>
+    <SafeAreaView className="flex-1 bg-background-primary">
+      <AppHeader />
       <Text>HomeScreen</Text>
       <TouchableOpacity onPress={handleLogout}>
         <Text>Sair</Text>
       </TouchableOpacity>
-    </View>
+    </SafeAreaView>
   )
 }
