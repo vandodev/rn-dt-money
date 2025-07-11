@@ -7,6 +7,11 @@ import { useBottomSheetContext } from '@/context/bottomsheet.context'
 import CurrencyInput from 'react-native-currency-input'
 import { TransactionTypeSelector } from '../SelectType'
 import { SelectCategoryModal } from '../SelectCategoryModal'
+import { transactionSchema } from './schema'
+import * as Yup from 'yup'
+import { AppButton } from '../AppButton'
+
+type ValidationErrorsTypes = Record<keyof CreateTransactionInterface, string>
 
 export const NewTransaction = () => {
   const { closeBottomSheet } = useBottomSheetContext()
@@ -18,7 +23,29 @@ export const NewTransaction = () => {
     value: 0,
   })
 
-   const setTransactionData = (
+  const [validationErrors, setValidationErrors] = useState<ValidationErrorsTypes>()
+
+  const handleCreateTransaction = async () => {
+    try {
+      await transactionSchema.validate(transaction, {
+        abortEarly: false,
+      })
+    } catch (error) {
+      if (error instanceof Yup.ValidationError) {
+        const errors = {} as ValidationErrorsTypes
+        error.inner.forEach((err) => {
+          if (err.path) {
+            errors[err.path as keyof CreateTransactionInterface] = err.message
+          }
+        })
+        setValidationErrors(errors)
+      }
+    }
+  }
+  
+  console.log(validationErrors)
+
+  const setTransactionData = (
     key: keyof CreateTransactionInterface,
     value: string | number,
   ) => {
@@ -68,6 +95,10 @@ export const NewTransaction = () => {
             typeId={transaction.typeId}
             setTransactionType={(typeId) => setTransactionData('typeId', typeId)}
           />
+
+          <View className="my-4">
+            <AppButton onPress={handleCreateTransaction}>Registrar</AppButton>
+          </View>
       </View>
     </View>
   )
