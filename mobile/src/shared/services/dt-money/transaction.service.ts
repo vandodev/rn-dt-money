@@ -1,5 +1,6 @@
 import { dtMoneyApi } from '@/shared/api/dt-money'
 import { TransactionCategory } from '@/shared/interfaces/https/transaction-category-response'
+import { CreateTransactionInterface } from '@/shared/interfaces/https/create-transaction-request'
 
 export const getTransactionCategories = async (): Promise<
   TransactionCategory[]
@@ -9,4 +10,10 @@ export const getTransactionCategories = async (): Promise<
   )
 
   return data
+}
+
+export const createTransaction = async (
+  transaction: CreateTransactionInterface,
+) => {
+  await dtMoneyApi.post('/transaction', transaction)
 }
