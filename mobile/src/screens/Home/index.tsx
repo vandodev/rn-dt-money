@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity } from 'react-native'
 import { useAuthContext } from '@/context/auth.context'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { AppHeader } from '@/components/AppHeader'
 import { useTransactionContext } from '@/context/transaction.context'
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler'
+import { ListHeader } from './ListHeader'
 
 export const Home = () => {
   const { handleLogout } = useAuthContext()
@@ -27,12 +28,12 @@ export const Home = () => {
   }, [])
   
   return (
-    <SafeAreaView className="flex-1 bg-background-primary">
-      <AppHeader />
-      <Text>HomeScreen</Text>
-      <TouchableOpacity onPress={handleLogout}>
-        <Text>Sair</Text>
-      </TouchableOpacity>
+    <SafeAreaView className="flex-1 bg-background-secondary">
+      <FlatList
+        ListHeaderComponent={ListHeader}
+        data={[]}
+        renderItem={() => <></>}
+      />    
     </SafeAreaView>
   )
 }
