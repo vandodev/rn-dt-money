@@ -8,9 +8,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { TransactionContextProvider } from '@/context/transaction.context'
 
 export default function App() {
-  
-  return (  
-     <GestureHandlerRootView className="flex-1">
+  return (
+    <GestureHandlerRootView className="flex-1">
       <SnackbarContextProvider>
         <AuthContextProvider>
           <TransactionContextProvider>
@@ -21,6 +20,6 @@ export default function App() {
           </TransactionContextProvider>
         </AuthContextProvider>
       </SnackbarContextProvider>
-     </GestureHandlerRootView>  
+    </GestureHandlerRootView>
   )
 }
