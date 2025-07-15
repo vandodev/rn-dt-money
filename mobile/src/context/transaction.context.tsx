@@ -22,6 +22,8 @@ export type TransactionContextType = {
   fetchTransactions: () => Promise<void>
   totalTransactions: TotalTransactions
   transactions: Transaction[]
+  refreshTransactions: () => void
+  loading: boolean
 }
 
 export const TransactionContext = createContext({} as TransactionContextType)
@@ -31,6 +33,7 @@ export const TransactionContextProvider: FC<PropsWithChildren> = ({
 }) => {
   const [categories, setCategories] = useState<TransactionCategory[]>([])
   const [transactions, setTransactions] = useState<Transaction[]>([])
+  const [loading, setLoading] = useState(false)
   const [totalTransactions, setTotalTransactions] = useState<TotalTransactions>(
     {
       expense: 0,
@@ -41,6 +44,17 @@ export const TransactionContextProvider: FC<PropsWithChildren> = ({
 
   // console.log(categories)
 
+  const refreshTransactions = async () => {
+    setLoading(true)
+    const transactionsResponse = await transactionService.getTransactions({
+      page: 1,
+      perPage: 10,
+    })
+    setTransactions(transactionsResponse.data)
+    setTotalTransactions(transactionsResponse.totalTransactions)
+    setLoading(false)
+  }
+
   const fetchCategories = async () => {
     const categoriesResponse =
       await transactionService.getTransactionCategories()
@@ -49,10 +63,12 @@ export const TransactionContextProvider: FC<PropsWithChildren> = ({
 
    const createTransaction = async (transaction: CreateTransactionInterface) => {
     await transactionService.createTransaction(transaction)
+    await refreshTransactions()
   }
 
   const updateTransaction = async (transaction: UpdateTransactionInterface) => {
     await transactionService.updateTransaction(transaction)
+    await refreshTransactions()
   }
 
   const fetchTransactions = useCallback(async () => {
@@ -76,6 +92,8 @@ export const TransactionContextProvider: FC<PropsWithChildren> = ({
         totalTransactions,
         transactions,
         updateTransaction,
+        refreshTransactions,
+        loading,
       }}    >
       {children}
     </TransactionContext.Provider>

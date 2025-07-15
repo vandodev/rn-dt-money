@@ -6,11 +6,19 @@ import { useTransactionContext } from '@/context/transaction.context'
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler'
 import { ListHeader } from './ListHeader'
 import { TransactionCard } from './TransactionCard'
+import { RefreshControl } from 'react-native-gesture-handler'
 
 export const Home = () => {
   const { handleLogout } = useAuthContext()
   
-  const { fetchCategories, fetchTransactions, transactions } = useTransactionContext()
+  const {
+    fetchCategories,
+    fetchTransactions,
+    transactions,
+    refreshTransactions,
+    loading,
+  } = useTransactionContext()
+
   const { handleError } = useErrorHandler()
 
   const handleFetchCategories = async () => {
@@ -35,6 +43,12 @@ export const Home = () => {
         keyExtractor={({ id }) => `transaction-${id}`}
         data={transactions}
         renderItem={({ item }) => <TransactionCard transaction={item} />}
+        refreshControl={
+          <RefreshControl
+            refreshing={loading}
+            onRefresh={refreshTransactions}
+          />
+        }
       />    
     </SafeAreaView>
   )
