@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { FlatList } from 'react-native'
+import { ActivityIndicator, FlatList } from 'react-native'
 import { useAuthContext } from '@/context/auth.context'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useTransactionContext } from '@/context/transaction.context'
@@ -8,6 +8,7 @@ import { ListHeader } from './ListHeader'
 import { TransactionCard } from './TransactionCard'
 import { RefreshControl } from 'react-native-gesture-handler'
 import { EmptyList } from './EmptyList'
+import { colors } from '@/shared/colors'
 
 export const Home = () => {
   const { handleLogout } = useAuthContext()
@@ -110,6 +111,14 @@ export const Home = () => {
         renderItem={({ item }) => <TransactionCard transaction={item} />}
         ListHeaderComponent={ListHeader}
         ListEmptyComponent={loadings.initial ? null : EmptyList}
+        ListFooterComponent={
+          loadings.loadMore ? (
+            <ActivityIndicator
+              color={colors['accent-brand-light']}
+              size="large"
+            />
+          ) : null
+        }
         onEndReached={handleLoadMoreTransactions}
         onEndReachedThreshold={0.5}
         refreshControl={
