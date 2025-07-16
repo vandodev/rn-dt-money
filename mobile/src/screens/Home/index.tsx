@@ -7,6 +7,7 @@ import { useErrorHandler } from '@/shared/hooks/useErrorHandler'
 import { ListHeader } from './ListHeader'
 import { TransactionCard } from './TransactionCard'
 import { RefreshControl } from 'react-native-gesture-handler'
+import { EmptyList } from './EmptyList'
 
 export const Home = () => {
   const { handleLogout } = useAuthContext()
@@ -108,6 +109,7 @@ export const Home = () => {
         data={transactions}
         renderItem={({ item }) => <TransactionCard transaction={item} />}
         ListHeaderComponent={ListHeader}
+        ListEmptyComponent={loadings.initial ? null : EmptyList}
         onEndReached={handleLoadMoreTransactions}
         onEndReachedThreshold={0.5}
         refreshControl={
