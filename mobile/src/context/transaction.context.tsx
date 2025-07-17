@@ -44,6 +44,8 @@ export type TransactionContextType = {
   loadings: Loadings
   handleLoadings: (params: HandleLoadingParams) => void
   pagination: Pagination
+  setSearchText: (text: string) => void
+  searchText: string
 }
 
 export const TransactionContext = createContext({} as TransactionContextType)
@@ -53,6 +55,7 @@ export const TransactionContextProvider: FC<PropsWithChildren> = ({
 }) => {
   const [categories, setCategories] = useState<TransactionCategory[]>([])
   const [transactions, setTransactions] = useState<Transaction[]>([])
+  const [searchText, setSearchText] = useState('')
 
   const [loadings, setLoadings] = useState({
     initial: false,
@@ -84,6 +87,7 @@ export const TransactionContextProvider: FC<PropsWithChildren> = ({
     const transactionsResponse = await transactionService.getTransactions({
       page: 1,
       perPage: page * perPage,
+      searchText,
     })
     setTransactions(transactionsResponse.data)
     setTotalTransactions(transactionsResponse.totalTransactions)
@@ -135,7 +139,7 @@ export const TransactionContextProvider: FC<PropsWithChildren> = ({
         totalPages: transactionsResponse.totalPages,
       })
     },
-    [pagination],
+    [pagination, searchText],
   )
 
   const loadMoreTransactions = useCallback(async () => {
@@ -158,6 +162,8 @@ export const TransactionContextProvider: FC<PropsWithChildren> = ({
         handleLoadings,
         loadings,
         pagination,
+        setSearchText,
+        searchText,
       }}    >
       {children}
     </TransactionContext.Provider>
