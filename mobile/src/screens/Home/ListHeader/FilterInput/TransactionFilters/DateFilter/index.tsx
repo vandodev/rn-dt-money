@@ -1,30 +1,42 @@
 import { useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import clsx from 'clsx'
-import { format } from 'date-fns'
+import { format, isValid } from 'date-fns'
 import DateTimePicker from 'react-native-modal-datetime-picker'
+import { useTransactionContext } from '@/context/transaction.context'
 
 export const DateFilter = () => {
   const [showStartDatePicker, setShowStartDatePicker] = useState(false)
   const [showEndDatePicker, setShowEndDatePicker] = useState(false)
+  const { filters, handleFilters } = useTransactionContext()
 
   const onStartCancel = () => {
     setShowStartDatePicker(false)
   }
   const onStartConfirm = (selectedDate: Date) => {
     setShowStartDatePicker(false)
+    handleFilters({ key: 'from', value: selectedDate })
   }
 
   const onEndCancel = () => {
     setShowEndDatePicker(false)
   }
+
   const onEndConfirm = (selectedDate: Date) => {
     setShowEndDatePicker(false)
+    handleFilters({ key: 'to', value: selectedDate })
+  }
+
+  const formatDate = (date?: Date) => {
+    if (!date || !isValid(date)) {
+      return undefined
+    }
+    return format(date, 'dd/MM/yyyy')
   }
 
   return (
     <>
-      <Text className="text-gray-700 text-lg">Data</Text>
+      <Text className="text-gray-700 text-lg mb-6">Data</Text>
 
       <View className="flex-row justify-between mb-6">
         <View className="w-[48%]">
@@ -32,8 +44,13 @@ export const DateFilter = () => {
             onPress={() => setShowStartDatePicker(true)}
             className="rounded-md p-2 border-b border-gray-800"
           >
-            <Text className={clsx('text-lg text-gray-700')}>
-              {format(new Date(), 'dd/MM/yyyy')}
+            <Text
+              className={clsx(
+                'text-lg',
+                filters.from ? 'text-white' : 'text-gray-700',
+              )}
+            >
+              {formatDate(filters.from) || 'De'}
             </Text>
           </TouchableOpacity>
         </View>
@@ -43,16 +60,21 @@ export const DateFilter = () => {
             onPress={() => setShowEndDatePicker(true)}
             className="rounded-md p-2 border-b border-gray-800"
           >
-            <Text className={clsx('text-lg text-gray-700')}>
-              {format(new Date(), 'dd/MM/yyyy')}
-            </Text>{' '}
+           <Text
+              className={clsx(
+                'text-lg',
+                filters.to ? 'text-white' : 'text-gray-700',
+              )}
+            >
+              {formatDate(filters.to) || 'Até'}
+           </Text>{' '}
           </TouchableOpacity>
         </View>
       </View>
 
       <DateTimePicker
         isVisible={showStartDatePicker}
-        date={new Date()}
+        date={filters.from}
         onCancel={onStartCancel}
         onConfirm={onStartConfirm}
         mode="date"
@@ -63,7 +85,7 @@ export const DateFilter = () => {
 
       <DateTimePicker
         isVisible={showEndDatePicker}
-        date={new Date()}
+        date={filters.from}
         onCancel={onEndCancel}
         onConfirm={onEndConfirm}
         mode="date"
